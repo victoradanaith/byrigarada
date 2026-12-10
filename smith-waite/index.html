@@ -105,23 +105,23 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system
 .app.has-celtic>details,.app.has-celtic>.decks{display:none}
 .app.has-celtic .foot{padding-top:6px}
 .app.has-celtic .spreadhelp{margin:4px 0;font-size:.75rem}
-.tray.big.n10.celtic{flex:1;min-height:0;grid-template-columns:repeat(3,var(--spread-w)) var(--spread-w);grid-template-rows:repeat(4,minmax(0,1fr));gap:6px 8px;justify-content:center;align-items:start}
+.tray.big.n10.celtic{flex:1;min-height:0;grid-template-columns:repeat(3,var(--spread-w)) var(--spread-w);grid-template-rows:repeat(3,minmax(0,1fr));gap:6px 8px;justify-content:center;align-items:start}
 .tray.big.n10.celtic .slot{width:var(--spread-w);justify-self:center;position:relative}
 .tray.celtic .cardname{display:none}
 .tray.celtic .slotname{font-size:.65rem;text-align:center;height:26px;line-height:1.2;display:flex;align-items:center;justify-content:center}
 .tray.celtic .box{width:var(--spread-w);height:var(--spread-h);aspect-ratio:auto!important}
 /* 10 cards laid flat, every face visible, no card across another (layout from RigaRada's reference image):
    row 1: 10 at the right; row 2: 6 3 . 9; row 3: 2 1 4 8; row 4: . 5 . 7 */
-.tray.n10 .slot:nth-child(1){grid-column:2;grid-row:3}
-.tray.n10 .slot:nth-child(2){grid-column:1;grid-row:3}
-.tray.n10 .slot:nth-child(3){grid-column:2;grid-row:2}
-.tray.n10 .slot:nth-child(4){grid-column:3;grid-row:3}
-.tray.n10 .slot:nth-child(5){grid-column:2;grid-row:4}
-.tray.n10 .slot:nth-child(6){grid-column:1;grid-row:2}
-.tray.n10 .slot:nth-child(7){grid-column:4;grid-row:4}
-.tray.n10 .slot:nth-child(8){grid-column:4;grid-row:3}
-.tray.n10 .slot:nth-child(9){grid-column:4;grid-row:2}
-.tray.n10 .slot:nth-child(10){grid-column:4;grid-row:1}
+.tray.n10 .slot:nth-child(1){grid-column:2;grid-row:2}
+.tray.n10 .slot:nth-child(2){grid-column:1;grid-row:2}
+.tray.n10 .slot:nth-child(3){grid-column:2;grid-row:1}
+.tray.n10 .slot:nth-child(4){grid-column:3;grid-row:2}
+.tray.n10 .slot:nth-child(5){grid-column:2;grid-row:3}
+.tray.n10 .slot:nth-child(6){grid-column:1;grid-row:1}
+.tray.n10 .slot:nth-child(7){grid-column:4;grid-row:3}
+.tray.n10 .slot:nth-child(8){grid-column:4;grid-row:2}
+.tray.n10 .slot:nth-child(9){grid-column:4;grid-row:1}
+.tray.n10 .slot:nth-child(10){grid-column:3;grid-row:1}
 @media(max-height:600px){
   .tray.celtic .slotname{font-size:0;height:14px;width:14px;position:absolute;top:0;left:0;z-index:3;background:var(--surface);border-radius:3px}
   .tray.celtic .slotname::before{content:attr(data-position);font-size:.7rem}
@@ -570,7 +570,7 @@ function fitCeltic(){
   if(!S.revealed||S.count!==10)return;
   const tray=$('#tray'),r=tray.getBoundingClientRect();
   const label=tray.querySelector('.slotname'),extra=getComputedStyle(label).position==='absolute'?4:label.offsetHeight+8;
-  const h=Math.max(12,Math.min(160,(r.width-24)/2.5,(r.height-4*extra-18)/4));
+  const h=Math.max(12,Math.min(160,(r.width-24)/2.5,(r.height-3*extra-12)/3));
   tray.style.setProperty('--spread-h',h+'px');tray.style.setProperty('--spread-w',(h*.6)+'px');
 }
 // Revealed 4/6/9-card grids: size the cards from the space left on screen, the way fitCeltic sizes the Celtic Cross.
