@@ -25,3 +25,5 @@ See [the handoff](docs/FAN_ARC_HANDOFF.md) for interaction details and testing l
 ## Smith Waite tarot (`smith-waite/`)
 
 The same picker with the 78 cards of the original 1909 Rider–Waite–Smith printing (art by Pamela Colman Smith), public-domain scans from Wikimedia Commons; see `assets/smith-waite/SOURCES.md` and `sources.json` for every file's source page, licence and SHA-1. An option switches between upright cards only (หัวตั้งล้วน) and upright mixed with reversed (หัวตั้งผสมกลับหัว); in mixed mode each card has an even chance of being reversed when the reading is revealed, and reversed cards are shown rotated and labelled กลับหัว. These are not U.S. Games Systems' Centennial scans.
+
+Tapping a revealed card shows its Thai name and both readings, upright and reversed (keywords, meaning, love, work, money, health and advice; upright also lists careers). The orientation that was drawn comes first and is marked ไพ่ที่ออก. The meanings are written in the rigarada-oracle repo (`data/tarot-upright.txt`, `data/tarot-reversed.txt`) and copied into the page with `python3 tools/sw_meanings.py <path to rigarada-oracle>`; run it again after changing them there.
