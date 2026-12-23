@@ -204,6 +204,7 @@ dialog .row .btn{flex:1}
 
 /* large card view */
 #dlgInspect{max-height:90dvh;overflow:auto}
+#dlgInspect .taphint{font-size:.8rem}
 .bigcard{width:min(220px,60vw);aspect-ratio:var(--ar);margin:14px auto;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:inset 0 4px 0 var(--accent),0 8px 22px rgba(0,0,0,.18);container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;gap:4%}
 .bigcard .bid{font-size:clamp(9px,6cqw,12px);color:var(--muted)}
 .bigcard b{font-size:clamp(14px,12cqw,26px);line-height:1.2}
@@ -293,6 +294,7 @@ dialog .row .btn{flex:1}
 <dialog id="dlgInspect" aria-labelledby="inspectTitle">
   <h2 id="inspectTitle"></h2>
   <p id="inspectMeaning"></p>
+  <p class="taphint">จิ้มตรงไหนก็ได้เพื่อปิด</p>
   <div class="bigcard" aria-hidden="true"><span class="bid" id="inspectId"></span><b id="inspectTh"></b><i id="inspectEn"></i></div>
   <p class="sr-only" id="inspectName"></p>
   <div class="kw" id="inspectKw"></div>
@@ -649,7 +651,8 @@ on('#bReshuffle',mix);
 on('#bUndo',undo);
 on('#bNew',()=>newReading(),true);
 on('#inspectPrev',()=>inspectCard(inspectIndex-1));on('#inspectNext',()=>inspectCard(inspectIndex+1));
-$('#inspectClose').onclick=()=>$('#dlgInspect').close();
+// a tap anywhere on the pop-up or outside it closes it; scrolling fires no click, and the previous/next buttons keep working
+$('#dlgInspect').addEventListener('click',e=>{if(e.target.closest('#inspectPrev,#inspectNext'))return;if(String(getSelection()))return;$('#dlgInspect').close()});
 
 function syncControls(){
   for(const k of ['count','motion','orient']){const el=document.querySelector(`input[name="${k}"][value="${S[k]}"]`);if(el)el.checked=true}
