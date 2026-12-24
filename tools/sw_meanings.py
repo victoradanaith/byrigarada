@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ORACLE = Path(sys.argv[1]) / "data"
 PAGE = ROOT / "smith-waite" / "index.html"
 UP_LABELS = ["คำสำคัญ", "ความหมาย", "ความรัก", "การงาน", "อาชีพ", "การเงิน", "สุขภาพและจิตใจ", "คำแนะนำ"]
-REV_LABELS = ["คำสำคัญ", "ความหมาย", "ความรัก", "การงาน", "การเงิน", "สุขภาพและจิตใจ", "คำแนะนำ"]
+REV_LABELS = ["คำสำคัญ", "ความหมาย", "ความรัก", "การงาน", "อาชีพ", "การเงิน", "สุขภาพและจิตใจ", "คำแนะนำ"]
 
 
 def read(name, n):
@@ -29,7 +29,7 @@ def read(name, n):
     return rows
 
 
-up, rev = read("upright", 10), read("reversed", 9)
+up, rev = read("upright", 10), read("reversed", 10)
 html = PAGE.read_text(encoding="utf-8")
 m = re.search(r"^const DECKS=(.*);$", html, re.M)
 decks = json.loads(m.group(1))
